@@ -1,0 +1,13 @@
+package com.yurtar.features.jwt_auth.dto;
+
+import com.yurtar.features.shared.dto.UserResponse;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+
+@Data
+@AllArgsConstructor
+public class AuthResponse {
+  private String accessToken;
+  private String refreshToken;
+  private UserResponse user;
+}
