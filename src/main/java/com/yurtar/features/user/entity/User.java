@@ -3,8 +3,9 @@ package com.yurtar.features.user.entity;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
-import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 import org.jspecify.annotations.NullMarked;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -14,14 +15,16 @@ import java.util.List;
 import java.util.UUID;
 
 @Entity
-@Data
+@Table(name = "users")
+@Getter
+@Setter
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
 public class User implements UserDetails {
 
   @Id
-  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  @GeneratedValue(strategy = GenerationType.UUID)
   private UUID id;
 
   @Column(nullable = false, unique = true)
@@ -40,8 +43,14 @@ public class User implements UserDetails {
     return List.of();
   }
 
+  // Spring Security's "username" is the login identifier, which is the email here.
+  // Use getDisplayName() for the username field.
   @Override @NullMarked
   public String getUsername() {
+    return email;
+  }
+
+  public String getDisplayName() {
     return username;
   }
 
