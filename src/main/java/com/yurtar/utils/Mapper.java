@@ -4,8 +4,6 @@ import com.yurtar.features.user.dto.UserAuthDto;
 import com.yurtar.features.user.dto.UserDto;
 import com.yurtar.features.user.entity.User;
 
-import java.util.HashSet;
-
 public final class Mapper {
   public static User MapToUser(UserDto userDto){
     return User.builder()
