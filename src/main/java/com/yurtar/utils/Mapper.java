@@ -1,5 +1,9 @@
+
 package com.yurtar.utils;
 
+import com.yurtar.features.payment_methods.dto.PaymentMethodDto;
+import com.yurtar.features.payment_methods.dto.PaymentMethodRequest;
+import com.yurtar.features.payment_methods.entity.PaymentMethod;
 import com.yurtar.features.user.dto.UserAuthDto;
 import com.yurtar.features.user.dto.UserDto;
 import com.yurtar.features.user.entity.User;
@@ -20,4 +24,30 @@ public final class Mapper {
             .password(userAuthDto.getPassword())
             .build();
   }
+
+  public static PaymentMethod MapToPaymentMethod(PaymentMethodDto paymentMethodDto) {
+    return PaymentMethod.builder()
+      .id(paymentMethodDto.id())
+      .label(paymentMethodDto.label())
+      .type(paymentMethodDto.type())
+      .lastFourDigits(paymentMethodDto.lastFourDigits())
+      .build();
+  }
+
+  public static PaymentMethod MapToPaymentMethod(PaymentMethodRequest paymentMethodRequest) {
+    return PaymentMethod.builder()
+      .label(paymentMethodRequest.label())
+      .type(paymentMethodRequest.type())
+      .lastFourDigits(paymentMethodRequest.lastFourDigits())
+      .build();
+  }
+
+  public static PaymentMethodDto MapToPaymentMethodDto(PaymentMethod paymentMethod) {
+    return PaymentMethodDto.builder()
+      .id(paymentMethod.getId())
+      .label(paymentMethod.getLabel())
+      .lastFourDigits(paymentMethod.getLastFourDigits())
+      .type(paymentMethod.getType())
+      .build();
+  } 
 }
