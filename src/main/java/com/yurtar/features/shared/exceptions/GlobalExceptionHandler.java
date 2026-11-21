@@ -20,8 +20,17 @@ import java.util.Map;
 @RestControllerAdvice
 public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
-  @ExceptionHandler(UserAlreadyExistsException.class)
-  public ProblemDetail handleUserAlreadyExists(UserAlreadyExistsException ex) {
+  @ExceptionHandler(ResourceNotFoundException.class)
+  public ProblemDetail handleNotFound(ResourceNotFoundException ex) {
+    return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
+  }
+
+  @ExceptionHandler({
+    ResourceAlreadyExistsException.class,
+    UserAlreadyExistsException.class,
+    PaymentMethodAlreadyExistsException.class
+  })
+  public ProblemDetail handleAlreadyExists(RuntimeException ex) {
     return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
   }
 

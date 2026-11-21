@@ -10,7 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.yurtar.features.jwt_auth.dto.AuthResponse;
 import com.yurtar.features.jwt_auth.dto.LoginRequest;
 import com.yurtar.features.jwt_auth.dto.RegisterRequest;
-import com.yurtar.features.shared.dto.UserResponse;
+import com.yurtar.features.user.dto.UserResponse;
 import com.yurtar.features.shared.exceptions.UserAlreadyExistsException;
 import com.yurtar.features.user.entity.User;
 import com.yurtar.features.user.repository.UserRepository;

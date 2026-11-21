@@ -1,4 +1,4 @@
-package com.yurtar.features.shared.dto;
+package com.yurtar.features.user.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
