@@ -3,7 +3,6 @@ package com.yurtar.features.subs.service;
 import com.yurtar.features.payment_methods.entity.PaymentMethod;
 import com.yurtar.features.payment_methods.repository.PaymentMethodRepository;
 import com.yurtar.features.shared.enums.BillingCycle;
-import com.yurtar.features.shared.exceptions.PaymentMethodAlreadyExistsException;
 import com.yurtar.features.shared.exceptions.ResourceNotFoundException;
 import com.yurtar.features.subs.dto.SubscriptionDto;
 import com.yurtar.features.subs.dto.SubscriptionRequest;
@@ -12,7 +11,6 @@ import com.yurtar.features.subs.repository.SubsRepository;
 import com.yurtar.features.user.entity.User;
 import com.yurtar.utils.Mapper;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.crossstore.ChangeSetPersister;
 import org.springframework.stereotype.Service;
 
 @Service

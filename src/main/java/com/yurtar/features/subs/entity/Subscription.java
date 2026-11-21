@@ -4,15 +4,11 @@ import com.yurtar.features.payment_methods.entity.PaymentMethod;
 import com.yurtar.features.shared.enums.BillingCycle;
 import com.yurtar.features.user.entity.User;
 import jakarta.persistence.*;
-import jakarta.validation.Valid;
 import jakarta.validation.constraints.DecimalMin;
 import lombok.*;
-import org.hibernate.annotations.Check;
-import org.hibernate.annotations.DialectOverride;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.Date;
 import java.util.UUID;
 
 @Entity
