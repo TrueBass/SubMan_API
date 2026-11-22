@@ -13,6 +13,9 @@ import com.yurtar.utils.Mapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+import java.util.UUID;
+
 @Service
 @RequiredArgsConstructor
 public class SubsService {
@@ -29,13 +32,17 @@ public class SubsService {
     );
     sub.setUser(user);
 
-    PaymentMethod paymentMethod = paymentMethodRepository.findById(
-            subsRequest.paymentMethodId()).orElseThrow(
-                    () -> new ResourceNotFoundException(
-                            "Payment Method", subsRequest.paymentMethodId())
-    );
+    PaymentMethod paymentMethod = paymentMethodRepository.findByIdAndUserId(
+            subsRequest.paymentMethodId(), user.getId()
+    ).orElseThrow(() -> new ResourceNotFoundException(
+            "Payment Method", subsRequest.paymentMethodId()
+    ));
     sub.setPaymentMethod(paymentMethod);
 
     return Mapper.MapToSubscriptionDto(subsRepository.save(sub));
+  }
+
+  public List<SubscriptionDto> getAllSubscriptions(UUID userId) {
+    return subsRepository.findAllByUserId(userId);
   }
 }

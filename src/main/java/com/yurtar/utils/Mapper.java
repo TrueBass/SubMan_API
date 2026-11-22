@@ -82,6 +82,7 @@ public final class Mapper {
             .price(sub.getPrice())
             .billingCycle(sub.getBillingCycle())
             .nextBillingDate(sub.getNextBillingDate())
+            .paymentMethodId(sub.getPaymentMethod().getId())
             .build();
   }
 }

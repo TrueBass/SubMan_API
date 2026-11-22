@@ -11,6 +11,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+import java.util.UUID;
+
 @RestController
 @RequestMapping("/subs")
 @RequiredArgsConstructor
@@ -30,10 +33,10 @@ public class SubsController {
     );
   }
 
-//  @GetMapping
-//  public List<SubscriptionDto> getSubscriptions(
-//          @AuthenticationPrincipal(expression = "id") UUID userId
-//  ) {
-//
-//  }
+  @GetMapping
+  public ResponseEntity<List<SubscriptionDto>> getSubscriptions(
+          @AuthenticationPrincipal(expression = "id") UUID userId
+  ) {
+    return ResponseEntity.ok(subsService.getAllSubscriptions(userId));
+  }
 }

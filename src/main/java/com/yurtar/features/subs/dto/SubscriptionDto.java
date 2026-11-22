@@ -14,5 +14,6 @@ public record SubscriptionDto(
         String plan,
         BigDecimal price,
         BillingCycle billingCycle,
-        LocalDate nextBillingDate
+        LocalDate nextBillingDate,
+        UUID paymentMethodId
 ) { }
