@@ -45,4 +45,12 @@ public class SubsService {
   public List<SubscriptionDto> getAllSubscriptions(UUID userId) {
     return subsRepository.findAllByUserId(userId);
   }
+
+  public void removeSubscription(UUID subId, UUID userId) {
+    Subscription sub = subsRepository.findByIdAndUserId(subId, userId).orElseThrow(
+            ()->new ResourceNotFoundException("Subscription", subId)
+    );
+
+    subsRepository.delete(sub);
+  }
 }

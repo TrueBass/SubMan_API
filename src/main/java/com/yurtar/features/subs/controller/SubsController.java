@@ -39,4 +39,12 @@ public class SubsController {
   ) {
     return ResponseEntity.ok(subsService.getAllSubscriptions(userId));
   }
+
+  @DeleteMapping("/{subId}")
+  public ResponseEntity<Void> removeSubscription(
+          @AuthenticationPrincipal(expression = "id") UUID userId,
+          @PathVariable UUID subId) {
+    subsService.removeSubscription(subId, userId);
+    return ResponseEntity.noContent().build();
+  }
 }
