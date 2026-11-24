@@ -6,12 +6,16 @@ import com.yurtar.features.shared.enums.BillingCycle;
 import com.yurtar.features.shared.exceptions.ResourceNotFoundException;
 import com.yurtar.features.subs.dto.SubscriptionDto;
 import com.yurtar.features.subs.dto.SubscriptionRequest;
+import com.yurtar.features.subs.dto.UpdateSubscriptionRequest;
 import com.yurtar.features.subs.entity.Subscription;
 import com.yurtar.features.subs.repository.SubsRepository;
 import com.yurtar.features.user.entity.User;
 import com.yurtar.utils.Mapper;
+
 import lombok.RequiredArgsConstructor;
+
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.UUID;
@@ -52,5 +56,29 @@ public class SubsService {
     );
 
     subsRepository.delete(sub);
+  }
+
+  @Transactional 
+  public SubscriptionDto updateSubscription(UUID subId, UUID userId, UpdateSubscriptionRequest updateSubRequest) {
+    Subscription sub = subsRepository.findByIdAndUserId(subId, userId).orElseThrow(
+      ()->new ResourceNotFoundException("Subscription", subId)
+    );
+
+    if(updateSubRequest.title() != null) sub.setTitle(updateSubRequest.title());
+    if(updateSubRequest.plan() != null) sub.setPlan(updateSubRequest.plan());
+    if(updateSubRequest.price() != null) sub.setPrice(updateSubRequest.price());
+    if(updateSubRequest.billingCycle() != null)
+      sub.setBillingCycle(updateSubRequest.billingCycle());
+    
+    UUID pmId = updateSubRequest.paymentMethodId();
+    if(pmId != null) {
+      PaymentMethod pm = paymentMethodRepository.findByIdAndUserId(pmId, userId)
+      .orElseThrow(()->new ResourceNotFoundException("Payment Method", pmId));
+
+      sub.setPaymentMethod(pm);
+    }
+
+
+    return Mapper.MapToSubscriptionDto(sub);
   }
 }
