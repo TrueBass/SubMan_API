@@ -35,7 +35,7 @@ public class PaymentMethodController {
   @GetMapping("/all")
   public ResponseEntity<List<PaymentMethodDto>> getPaymentMethods(@AuthenticationPrincipal(expression = "id") UUID userId) {
     List<PaymentMethodDto> paymentMethods = paymentMethodService.getPaymentMethods(userId);
-    return new ResponseEntity<>(paymentMethods, HttpStatus.OK);
+    return ResponseEntity.ok(paymentMethods);
   }
 
   @GetMapping("/{id}")
@@ -58,17 +58,20 @@ public class PaymentMethodController {
   }
 
   @DeleteMapping("/{id}")
-  public ResponseEntity<Void> removePaymentMethod(@PathVariable UUID id) {
-    paymentMethodService.removePaymentMethod(id);
-    return new ResponseEntity<>(HttpStatus.OK);
+  public ResponseEntity<Void> removePaymentMethod(
+    @PathVariable UUID id,
+    @AuthenticationPrincipal(expression = "id") UUID userId
+  ) {
+    paymentMethodService.removePaymentMethod(id, userId);
+    return ResponseEntity.noContent().build();
   }
 
   @PatchMapping("/{id}")
   public ResponseEntity<PaymentMethodDto> updatePaymentMethod(
     @PathVariable UUID id,
-    @AuthenticationPrincipal User user,
+    @AuthenticationPrincipal(expression = "id") UUID userId,
     @Valid @RequestBody UpdatePaymentMethodRequest pmRequest
   ) {
-    return ResponseEntity.ok(paymentMethodService.updatePaymentMethod(id, user, pmRequest));
+    return ResponseEntity.ok(paymentMethodService.updatePaymentMethod(id, userId, pmRequest));
   }
 }

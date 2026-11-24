@@ -13,6 +13,8 @@ public interface SubsRepository extends JpaRepository<Subscription, UUID> {
 
   Optional<Subscription> findByIdAndUserId(UUID id, UUID userId);
 
+  boolean existsByPaymentMethodId(UUID paymentMethodId);
+
   @Query("SELECT new com.yurtar.features.subs.dto.SubscriptionDto(" +
           "s.id, s.title, s.plan, s.price, s.billingCycle, s.nextBillingDate, s.paymentMethod.id) " +
           "FROM Subscription s WHERE s.user.id = :userId")
