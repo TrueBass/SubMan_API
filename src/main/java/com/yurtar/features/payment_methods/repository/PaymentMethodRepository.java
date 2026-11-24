@@ -11,7 +11,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
 public interface PaymentMethodRepository extends JpaRepository<PaymentMethod, UUID> {
-  Optional<PaymentMethod> findById(UUID id);
+  Optional<PaymentMethod> findByIdAndUserId(UUID id, UUID userId);
   Optional<PaymentMethod> findByLabel(String label);
 
   boolean existsByLabel(String label);
