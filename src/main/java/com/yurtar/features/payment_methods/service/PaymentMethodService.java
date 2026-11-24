@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import com.yurtar.features.payment_methods.dto.PaymentMethodDto;
 import com.yurtar.features.payment_methods.dto.PaymentMethodRequest;
+import com.yurtar.features.payment_methods.dto.UpdatePaymentMethodRequest;
 import com.yurtar.features.payment_methods.entity.PaymentMethod;
 import com.yurtar.features.payment_methods.repository.PaymentMethodRepository;
 import com.yurtar.features.shared.exceptions.PaymentMethodAlreadyExistsException;
@@ -52,5 +53,10 @@ public class PaymentMethodService {
 
   public void removePaymentMethod(UUID id) {
     paymentMethodRepository.deleteById(id);
+  }
+
+  public PaymentMethodDto updatePaymentMethod(UUID id, User user, UpdatePaymentMethodRequest pmRequest) {
+    PaymentMethod pm = paymentMethodRepository.findByIdAndUserId(id, user.getId());
+    // TODO: continue this method.
   }
 }
