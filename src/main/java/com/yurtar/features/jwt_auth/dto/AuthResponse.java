@@ -1,6 +1,6 @@
 package com.yurtar.features.jwt_auth.dto;
 
-import com.yurtar.features.shared.dto.UserResponse;
+import com.yurtar.features.user.dto.UserResponse;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
