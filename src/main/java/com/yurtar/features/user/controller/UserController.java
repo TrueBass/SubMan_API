@@ -28,7 +28,7 @@ public class UserController {
   @PutMapping("/me/password")
   public ResponseEntity<Void> changePassword(
     @AuthenticationPrincipal(expression = "id") UUID userId,
-    @RequestBody ChangePasswordRequest changePasswordRequest
+    @Valid @RequestBody ChangePasswordRequest changePasswordRequest
   ) {
     authService.changePassword(userId, changePasswordRequest);
     return ResponseEntity.noContent().build();
@@ -44,7 +44,7 @@ public class UserController {
   }
 
   @PutMapping("/me/email")
-  public ResponseEntity<AuthResponse> updateEmail(
+  public ResponseEntity<AuthResponse> changeEmail(
     @AuthenticationPrincipal(expression = "id") UUID userId,
     @Valid @RequestBody ChangeEmailRequest changeEmailRequest
   ) {

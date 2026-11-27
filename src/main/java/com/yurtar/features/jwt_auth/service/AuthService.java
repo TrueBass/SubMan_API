@@ -92,7 +92,7 @@ public class AuthService {
       throw new InvalidPasswordException("Password is incorrect.");
     }
 
-    if(!userRepository.existsByEmail(changeEmailRequest.newEmail())) {
+    if(userRepository.existsByEmail(changeEmailRequest.newEmail())) {
       throw new UserAlreadyExistsException("Email is already in use.");
     }
 
