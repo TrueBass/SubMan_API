@@ -2,6 +2,7 @@ package com.yurtar.features.user.service;
 
 import com.yurtar.features.user.repository.UserRepository;
 import lombok.AllArgsConstructor;
+
 import org.jspecify.annotations.NullMarked;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
