@@ -32,7 +32,7 @@ public class PaymentMethodController {
 
   private final PaymentMethodService paymentMethodService;
 
-  @GetMapping("/all")
+  @GetMapping
   public ResponseEntity<List<PaymentMethodDto>> getPaymentMethods(@AuthenticationPrincipal(expression = "id") UUID userId) {
     List<PaymentMethodDto> paymentMethods = paymentMethodService.getPaymentMethods(userId);
     return ResponseEntity.ok(paymentMethods);
@@ -45,7 +45,7 @@ public class PaymentMethodController {
     );
   } 
 
-  @PostMapping("/add")
+  @PostMapping
   public ResponseEntity<PaymentMethodDto> addPaymentMethod(
     @AuthenticationPrincipal User user,
     @RequestBody PaymentMethodRequest paymentMethodRequest
