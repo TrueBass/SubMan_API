@@ -2,6 +2,7 @@ package com.yurtar.features.subs.controller;
 
 import com.yurtar.features.subs.dto.SubscriptionDto;
 import com.yurtar.features.subs.dto.SubscriptionRequest;
+import com.yurtar.features.subs.dto.UpdateSubscriptionRequest;
 import com.yurtar.features.subs.service.SubsService;
 import com.yurtar.features.user.entity.User;
 import jakarta.validation.Valid;
@@ -46,5 +47,14 @@ public class SubsController {
           @PathVariable UUID subId) {
     subsService.removeSubscription(subId, userId);
     return ResponseEntity.noContent().build();
+  }
+
+  @PatchMapping("/{subId}")
+  public ResponseEntity<SubscriptionDto> updateSubscription(
+    @PathVariable UUID subId,
+    @AuthenticationPrincipal(expression = "id") UUID userId,
+    @Valid @RequestBody UpdateSubscriptionRequest updateSubRequest
+  ) {
+    return ResponseEntity.ok(subsService.updateSubscription(subId, userId, updateSubRequest));
   }
 }
